@@ -10,7 +10,8 @@ const headers = {
 const response = (data, status = 200) => Response.json(data, { status, headers });
 const validSlug = (slug) => typeof slug === 'string' && /^[a-z0-9][a-z0-9-]{0,35}$/.test(slug);
 
-export default async function handler(request) {
+export default {
+  async fetch(request) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (request.method === 'GET') {
     const slug = new URL(request.url).searchParams.get('slug')?.toLowerCase();
@@ -52,5 +53,6 @@ export default async function handler(request) {
       return response({ error: 'Storage is not configured. Connect a Vercel Blob store and deploy again.' }, 503);
     }
   }
-  return response({ error: 'Method not allowed' }, 405);
-}
+    return response({ error: 'Method not allowed' }, 405);
+  },
+};
